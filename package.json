@@ -1,0 +1,31 @@
+{
+  "name": "api429-vscode",
+  "displayName": "API429 Selection Assistant",
+  "publisher": "api429",
+  "version": "0.1.0",
+  "description": "Explain, review or test highlighted code with a model you choose. Confirm each request and inspect the answer in a separate editor.",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "https://github.com/api429/api429-vscode.git"},
+  "engines": {"vscode": "^1.95.0"},
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "keywords": ["api429", "code review", "tests", "chat", "ai"],
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "contributes": {
+    "commands": [
+      {"command": "api429.setKey", "category": "API429", "title": "%setKey%"},
+      {"command": "api429.clearKey", "category": "API429", "title": "%clearKey%"},
+      {"command": "api429.askSelection", "category": "API429", "title": "%askSelection%"}
+    ],
+    "menus": {
+      "editor/context": [
+        {"command": "api429.askSelection", "when": "editorHasSelection && isWorkspaceTrusted", "group": "navigation@99"}
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --no-dependencies"
+  }
+}
