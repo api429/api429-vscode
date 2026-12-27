@@ -6,7 +6,7 @@ Select one piece of code, choose a chat model and ask for a review, an explanati
 ## Install and try it
 
 1. Download the VSIX from [Releases](https://github.com/api429/api429-vscode/releases) or build it below. In the Command Palette choose **Extensions: Install from VSIX...** and select the file.
-2. In a trusted workspace run **API429: Set API Key**. Enter your [API429](https://api429.com/en) key in the masked input.
+2. In a trusted workspace run **API429: Set API Key**. Enter your [API429](https://api429.com/en?utm_source=github&utm_medium=referral&utm_campaign=api429-vscode&utm_content=en) key in the masked input.
 3. Select this example and right-click **API429: Ask About Selection**.
 
 ```js
@@ -22,7 +22,7 @@ Check the answer against JavaScript behavior. An empty array throws, and a singl
 
 ## What leaves the editor?
 
-Each confirmation authorizes one non-streaming POST to the [chat API](https://api429.com/en/docs/api-reference/chat-completions) at `https://gateway.api429.com/v1/chat/completions`. The request includes the model ID, instruction, selected text and a bearer credential. The extension does not read other files, include file names, log requests, follow redirects, retry or apply edits. No startup traffic.
+Each confirmation authorizes one non-streaming POST to the [chat API](https://api429.com/en/docs/api-reference/chat-completions?utm_source=github&utm_medium=referral&utm_campaign=api429-vscode&utm_content=en) at `https://gateway.api429.com/v1/chat/completions`. The request includes the model ID, instruction, selected text and a bearer credential. The extension does not read other files, include file names, log requests, follow redirects, retry or apply edits. No startup traffic.
 
 - The confirmation previews the first 260 UTF-16 units. The complete selection is sent, up to 16,000 units. Custom instructions allow 500. Remove secrets first.
 - The model ID is remembered in global extension state. The key lives in VS Code SecretStorage. **API429: Forget API Key** deletes the local copy. Revoke exposed credentials separately in your API429 account.
